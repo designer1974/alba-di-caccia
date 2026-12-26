@@ -50,7 +50,6 @@ class MainActivity : Activity() {
         setContentView(web)
         web.loadUrl(HOME)
         updater = Updater(this)
-        updater.check(manual = false)
     }
 
     private inner class Client : WebViewClient() {
@@ -114,6 +113,11 @@ class MainActivity : Activity() {
         fun versione(): Int = updater.current
 
         @JavascriptInterface
+        fun lingua(code: String) {
+            updater.lang = code
+        }
+
+        @JavascriptInterface
         fun aggiorna() = runOnUiThread { updater.check(manual = true) }
     }
 
@@ -132,6 +136,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         web.onResume()
+        updater.onResume()
     }
 
     override fun onDestroy() {
